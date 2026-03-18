@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">HOME</a>
+        <a href="{% url 'menu' %}">MENU</a>
+    </nav>
+
+    <h1>Our Mediterranean Menu</h1>
+
+    <div class="menu-container">
+        {% for item in menu %}
+        <div class="menu-card">
+            <img src="{{ item.image }}" alt="{{ item.name }}" class="item-image" onerror="this.src='https://via.placeholder.com/300x200?text=Little+Lemon+Dish'">
+            
+            <div style="padding: 15px;">
+                <a href="{% url 'menu_item' item.id %}">{{ item.name }}</a>
+                <span class="price">${{ item.price }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <footer>
+        <p>© 2026 Little Lemon Restaurant | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

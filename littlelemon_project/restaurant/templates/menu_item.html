@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'menu' %}">← BACK TO MENU</a>
+    </nav>
+
+    <div class="item-detail">
+        <h1>{{ menu_item.name }}</h1>
+        <img src="{{ menu_item.image }}" alt="{{ menu_item.name }}" class="item-image" onerror="this.src='https://via.placeholder.com/600x400?text=Delicious+Food'">
+        
+        <p class="price">Price: ${{ menu_item.price }}</p>
+        <p style="line-height: 1.6; color: #666;">{{ menu_item.description }}</p>
+    </div>
+
+    <footer>
+        <p>© 2026 Little Lemon Restaurant</p>
+    </footer>
+</body>
+</html>
